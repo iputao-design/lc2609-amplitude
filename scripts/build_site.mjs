@@ -87,6 +87,13 @@ function formatNumber(value) {
   return numberValue.toLocaleString("zh-CN", { maximumFractionDigits: 1 });
 }
 
+function formatPercent(value) {
+  if (value === null || value === undefined || value === "") return "";
+  const numberValue = Number(value);
+  if (!Number.isFinite(numberValue)) return String(value);
+  return `${(numberValue * 100).toFixed(2)}%`;
+}
+
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -104,6 +111,9 @@ function buildDailySections(rows) {
         <td>${index + 1}</td>
         <td>${WEEKDAY_ZH[dateOnly(row.date).getUTCDay()]}</td>
         <td>${Number(row.date.slice(5, 7))}月${Number(row.date.slice(8, 10))}日</td>
+        <td>${formatNumber(row.open)}</td>
+        <td>${formatNumber(row.close)}</td>
+        <td class="${row.changePct >= 0 ? "rise" : "fall"}">${formatPercent(row.changePct)}</td>
         <td>${formatNumber(row.high)}</td>
         <td>${formatNumber(row.low)}</td>
         <td class="amplitude">${formatNumber(row.amplitude)}</td>
@@ -113,11 +123,11 @@ function buildDailySections(rows) {
       <section class="month-section">
         <h2>${monthLabel(month)}</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>${body}</tbody>
           <tfoot>
-            <tr><td>合计</td><td>${monthRows.length}</td><td></td><td></td><td></td><td>${formatNumber(dailyTotal)}</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">${formatNumber(dailyAverage)}</td><td></td></tr>
+            <tr><td>合计</td><td>${monthRows.length}</td><td></td><td></td><td></td><td></td><td></td><td></td><td>${formatNumber(dailyTotal)}</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">${formatNumber(dailyAverage)}</td><td></td></tr>
           </tfoot>
         </table>
       </section>`;
@@ -158,7 +168,7 @@ function buildWebHtml(rows, weekly, monthly) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LC2609 碳酸锂振幅统计</title>
   <style>
-    :root { --panel: #ffffff; --ink: #1f2937; --muted: #6b7280; --line: #d9d9d9; --title: #7030a0; --soft: #fff2cc; --hot: #ffff00; --red: #e11d48; }
+    :root { --panel: #ffffff; --ink: #1f2937; --muted: #6b7280; --line: #d9d9d9; --title: #7030a0; --soft: #fff2cc; --hot: #ffff00; --red: #e11d48; --green: #047857; }
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--ink); background: #f6f7fb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
     header { background: var(--soft); border-bottom: 1px solid var(--line); padding: 22px 16px 18px; text-align: center; }
@@ -173,11 +183,13 @@ function buildWebHtml(rows, weekly, monthly) {
     .tabs a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; color: var(--title); background: #fff; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; white-space: nowrap; font-weight: 600; }
     .month-section, .summary-section { background: var(--panel); border: 1px solid var(--line); margin: 14px 0; overflow-x: auto; }
     h2 { margin: 0; padding: 9px 12px; color: var(--title); background: var(--soft); font-size: 18px; text-align: center; }
-    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    table { width: 100%; border-collapse: collapse; min-width: 960px; }
     th, td { border: 1px solid var(--line); padding: 7px 6px; text-align: center; vertical-align: middle; white-space: nowrap; }
     th { background: #f3f4f6; font-weight: 700; }
     tfoot td { font-weight: 700; }
     .amplitude { color: var(--red); font-weight: 700; }
+    .rise { color: var(--red); font-weight: 700; }
+    .fall { color: var(--green); font-weight: 700; }
     .average { background: var(--hot); color: var(--red); font-weight: 700; }
     .note { margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; text-align: center; }
     @media (max-width: 640px) { h1 { font-size: 22px; } main { padding: 12px 8px 32px; } .card strong { font-size: 18px; } }
@@ -191,6 +203,7 @@ function buildWebHtml(rows, weekly, monthly) {
   <main>
     <div class="cards">
       <div class="card"><span>最新日振幅</span><strong>${formatNumber(latest.amplitude)}</strong></div>
+      <div class="card"><span>最新涨跌幅</span><strong>${formatPercent(latest.changePct)}</strong></div>
       <div class="card"><span>交易日数量</span><strong>${rows.length}</strong></div>
       <div class="card"><span>振幅合计</span><strong>${formatNumber(dailyTotal)}</strong></div>
       <div class="card"><span>日均振幅</span><strong>${formatNumber(round1(dailyTotal / rows.length))}</strong></div>
@@ -224,11 +237,18 @@ const raw = await response.json();
 const rows = raw
   .map((row) => ({
     date: row.d,
+    open: number(row.o),
     high: number(row.h),
     low: number(row.l),
+    close: number(row.c),
     amplitude: round1(number(row.h) - number(row.l)),
   }))
   .sort((a, b) => a.date.localeCompare(b.date));
+
+rows.forEach((row, index) => {
+  const previousClose = rows[index - 1]?.close;
+  row.changePct = previousClose ? round1(((row.close - previousClose) / previousClose) * 100) / 100 : null;
+});
 
 if (!rows.length) throw new Error("No LC2609 rows found");
 

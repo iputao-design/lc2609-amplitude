@@ -15,6 +15,7 @@
       --soft: #fff2cc;
       --hot: #ffff00;
       --red: #e11d48;
+      --green: #047857;
     }
     * { box-sizing: border-box; }
     body {
@@ -75,7 +76,7 @@
       font-size: 18px;
       text-align: center;
     }
-    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    table { width: 100%; border-collapse: collapse; min-width: 960px; }
     th, td {
       border: 1px solid var(--line);
       padding: 7px 6px;
@@ -86,6 +87,8 @@
     th { background: #f3f4f6; font-weight: 700; }
     tfoot td { font-weight: 700; }
     .amplitude { color: var(--red); font-weight: 700; }
+    .rise { color: var(--red); font-weight: 700; }
+    .fall { color: var(--green); font-weight: 700; }
     .average { background: var(--hot); color: var(--red); font-weight: 700; }
     .note { margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; text-align: center; }
     @media (max-width: 640px) {
@@ -98,14 +101,15 @@
 <body>
   <header>
     <h1>LC2609 碳酸锂振幅统计</h1>
-    <div class="meta">统计区间：2025-09-15 至 2026-07-03 · 生成时间：2026/07/05 20:23</div>
+    <div class="meta">统计区间：2025-09-15 至 2026-07-08 · 生成时间：2026/07/09 11:31</div>
   </header>
   <main>
     <div class="cards">
-      <div class="card"><span>最新日振幅</span><strong>5,700</strong></div>
-      <div class="card"><span>交易日数量</span><strong>191</strong></div>
-      <div class="card"><span>振幅合计</span><strong>1,371,280</strong></div>
-      <div class="card"><span>日均振幅</span><strong>7,179.5</strong></div>
+      <div class="card"><span>最新日振幅</span><strong>6,800</strong></div>
+      <div class="card"><span>最新涨跌幅</span><strong>-3.00%</strong></div>
+      <div class="card"><span>交易日数量</span><strong>194</strong></div>
+      <div class="card"><span>振幅合计</span><strong>1,389,240</strong></div>
+      <div class="card"><span>日均振幅</span><strong>7,161</strong></div>
       <div class="card"><span>最大月振幅</span><strong>65,440</strong></div>
     </div>
     <nav class="tabs">
@@ -117,12 +121,15 @@
       <section class="month-section">
         <h2>2025年9月</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>
       <tr>
         <td>1</td>
         <td>周一</td>
         <td>9月15日</td>
+        <td>71,520</td>
+        <td>72,940</td>
+        <td class="rise"></td>
         <td>73,500</td>
         <td>71,500</td>
         <td class="amplitude">2,000</td>
@@ -132,6 +139,9 @@
         <td>2</td>
         <td>周二</td>
         <td>9月16日</td>
+        <td>73,920</td>
+        <td>73,680</td>
+        <td class="rise">1.00%</td>
         <td>75,200</td>
         <td>73,220</td>
         <td class="amplitude">1,980</td>
@@ -141,6 +151,9 @@
         <td>3</td>
         <td>周三</td>
         <td>9月17日</td>
+        <td>73,560</td>
+        <td>74,080</td>
+        <td class="rise">0.50%</td>
         <td>74,340</td>
         <td>73,420</td>
         <td class="amplitude">920</td>
@@ -151,6 +164,9 @@
         <td>周四</td>
         <td>9月18日</td>
         <td>75,060</td>
+        <td>73,000</td>
+        <td class="fall">-1.50%</td>
+        <td>75,060</td>
         <td>72,180</td>
         <td class="amplitude">2,880</td>
         <td>LC2609</td>
@@ -159,6 +175,9 @@
         <td>5</td>
         <td>周五</td>
         <td>9月19日</td>
+        <td>73,320</td>
+        <td>73,940</td>
+        <td class="rise">1.30%</td>
         <td>74,200</td>
         <td>73,300</td>
         <td class="amplitude">900</td>
@@ -168,6 +187,9 @@
         <td>6</td>
         <td>周一</td>
         <td>9月22日</td>
+        <td>74,120</td>
+        <td>73,900</td>
+        <td class="fall">-0.10%</td>
         <td>74,940</td>
         <td>73,440</td>
         <td class="amplitude">1,500</td>
@@ -177,6 +199,9 @@
         <td>7</td>
         <td>周二</td>
         <td>9月23日</td>
+        <td>73,680</td>
+        <td>73,500</td>
+        <td class="fall">-0.50%</td>
         <td>74,360</td>
         <td>72,620</td>
         <td class="amplitude">1,740</td>
@@ -186,6 +211,9 @@
         <td>8</td>
         <td>周三</td>
         <td>9月24日</td>
+        <td>73,460</td>
+        <td>72,980</td>
+        <td class="fall">-0.70%</td>
         <td>73,900</td>
         <td>72,940</td>
         <td class="amplitude">960</td>
@@ -195,6 +223,9 @@
         <td>9</td>
         <td>周四</td>
         <td>9月25日</td>
+        <td>74,000</td>
+        <td>73,760</td>
+        <td class="rise">1.10%</td>
         <td>74,200</td>
         <td>72,660</td>
         <td class="amplitude">1,540</td>
@@ -204,6 +235,9 @@
         <td>10</td>
         <td>周五</td>
         <td>9月26日</td>
+        <td>73,780</td>
+        <td>72,920</td>
+        <td class="fall">-1.10%</td>
         <td>74,160</td>
         <td>72,240</td>
         <td class="amplitude">1,920</td>
@@ -213,6 +247,9 @@
         <td>11</td>
         <td>周一</td>
         <td>9月29日</td>
+        <td>73,000</td>
+        <td>73,580</td>
+        <td class="rise">0.90%</td>
         <td>74,160</td>
         <td>72,440</td>
         <td class="amplitude">1,720</td>
@@ -222,26 +259,32 @@
         <td>12</td>
         <td>周二</td>
         <td>9月30日</td>
+        <td>73,520</td>
+        <td>72,980</td>
+        <td class="fall">-0.80%</td>
         <td>73,580</td>
         <td>72,880</td>
         <td class="amplitude">700</td>
         <td>LC2609</td>
       </tr></tbody>
           <tfoot>
-            <tr><td>合计</td><td>12</td><td></td><td></td><td></td><td>18,760</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">1,563.3</td><td></td></tr>
+            <tr><td>合计</td><td>12</td><td></td><td></td><td></td><td></td><td></td><td></td><td>18,760</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">1,563.3</td><td></td></tr>
           </tfoot>
         </table>
       </section>
       <section class="month-section">
         <h2>2025年10月</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>
       <tr>
         <td>1</td>
         <td>周四</td>
         <td>10月9日</td>
+        <td>73,640</td>
+        <td>73,660</td>
+        <td class="rise">0.90%</td>
         <td>74,800</td>
         <td>72,900</td>
         <td class="amplitude">1,900</td>
@@ -251,6 +294,9 @@
         <td>2</td>
         <td>周五</td>
         <td>10月10日</td>
+        <td>73,540</td>
+        <td>73,620</td>
+        <td class="fall">-0.10%</td>
         <td>74,340</td>
         <td>73,200</td>
         <td class="amplitude">1,140</td>
@@ -260,6 +306,9 @@
         <td>3</td>
         <td>周一</td>
         <td>10月13日</td>
+        <td>73,020</td>
+        <td>73,280</td>
+        <td class="fall">-0.50%</td>
         <td>73,600</td>
         <td>72,620</td>
         <td class="amplitude">980</td>
@@ -269,6 +318,9 @@
         <td>4</td>
         <td>周二</td>
         <td>10月14日</td>
+        <td>73,780</td>
+        <td>73,560</td>
+        <td class="rise">0.40%</td>
         <td>74,680</td>
         <td>73,400</td>
         <td class="amplitude">1,280</td>
@@ -278,6 +330,9 @@
         <td>5</td>
         <td>周三</td>
         <td>10月15日</td>
+        <td>73,960</td>
+        <td>73,780</td>
+        <td class="rise">0.30%</td>
         <td>74,360</td>
         <td>73,700</td>
         <td class="amplitude">660</td>
@@ -287,6 +342,9 @@
         <td>6</td>
         <td>周四</td>
         <td>10月16日</td>
+        <td>73,820</td>
+        <td>75,000</td>
+        <td class="rise">1.70%</td>
         <td>75,000</td>
         <td>73,820</td>
         <td class="amplitude">1,180</td>
@@ -296,6 +354,9 @@
         <td>7</td>
         <td>周五</td>
         <td>10月17日</td>
+        <td>75,000</td>
+        <td>76,400</td>
+        <td class="rise">1.90%</td>
         <td>76,880</td>
         <td>75,000</td>
         <td class="amplitude">1,880</td>
@@ -305,6 +366,9 @@
         <td>8</td>
         <td>周一</td>
         <td>10月20日</td>
+        <td>76,380</td>
+        <td>76,080</td>
+        <td class="fall">-0.40%</td>
         <td>76,660</td>
         <td>75,000</td>
         <td class="amplitude">1,660</td>
@@ -314,6 +378,9 @@
         <td>9</td>
         <td>周二</td>
         <td>10月21日</td>
+        <td>76,000</td>
+        <td>76,080</td>
+        <td class="rise">0.00%</td>
         <td>76,460</td>
         <td>75,600</td>
         <td class="amplitude">860</td>
@@ -323,6 +390,9 @@
         <td>10</td>
         <td>周三</td>
         <td>10月22日</td>
+        <td>76,080</td>
+        <td>77,220</td>
+        <td class="rise">1.50%</td>
         <td>77,460</td>
         <td>76,060</td>
         <td class="amplitude">1,400</td>
@@ -332,6 +402,9 @@
         <td>11</td>
         <td>周四</td>
         <td>10月23日</td>
+        <td>77,480</td>
+        <td>79,300</td>
+        <td class="rise">2.70%</td>
         <td>79,300</td>
         <td>77,340</td>
         <td class="amplitude">1,960</td>
@@ -341,6 +414,9 @@
         <td>12</td>
         <td>周五</td>
         <td>10月24日</td>
+        <td>80,000</td>
+        <td>79,500</td>
+        <td class="rise">0.30%</td>
         <td>80,560</td>
         <td>78,640</td>
         <td class="amplitude">1,920</td>
@@ -350,6 +426,9 @@
         <td>13</td>
         <td>周一</td>
         <td>10月27日</td>
+        <td>80,560</td>
+        <td>81,920</td>
+        <td class="rise">3.00%</td>
         <td>82,000</td>
         <td>79,480</td>
         <td class="amplitude">2,520</td>
@@ -359,6 +438,9 @@
         <td>14</td>
         <td>周二</td>
         <td>10月28日</td>
+        <td>81,660</td>
+        <td>81,380</td>
+        <td class="fall">-0.70%</td>
         <td>83,340</td>
         <td>81,040</td>
         <td class="amplitude">2,300</td>
@@ -368,6 +450,9 @@
         <td>15</td>
         <td>周三</td>
         <td>10月29日</td>
+        <td>81,920</td>
+        <td>82,860</td>
+        <td class="rise">1.80%</td>
         <td>83,060</td>
         <td>81,000</td>
         <td class="amplitude">2,060</td>
@@ -377,6 +462,9 @@
         <td>16</td>
         <td>周四</td>
         <td>10月30日</td>
+        <td>83,000</td>
+        <td>83,200</td>
+        <td class="rise">0.40%</td>
         <td>84,860</td>
         <td>82,400</td>
         <td class="amplitude">2,460</td>
@@ -386,26 +474,32 @@
         <td>17</td>
         <td>周五</td>
         <td>10月31日</td>
+        <td>83,600</td>
+        <td>80,860</td>
+        <td class="fall">-2.80%</td>
         <td>84,600</td>
         <td>80,540</td>
         <td class="amplitude">4,060</td>
         <td>LC2609</td>
       </tr></tbody>
           <tfoot>
-            <tr><td>合计</td><td>17</td><td></td><td></td><td></td><td>30,220</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">1,777.6</td><td></td></tr>
+            <tr><td>合计</td><td>17</td><td></td><td></td><td></td><td></td><td></td><td></td><td>30,220</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">1,777.6</td><td></td></tr>
           </tfoot>
         </table>
       </section>
       <section class="month-section">
         <h2>2025年11月</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>
       <tr>
         <td>1</td>
         <td>周一</td>
         <td>11月3日</td>
+        <td>81,280</td>
+        <td>82,740</td>
+        <td class="rise">2.30%</td>
         <td>83,260</td>
         <td>81,280</td>
         <td class="amplitude">1,980</td>
@@ -415,6 +509,9 @@
         <td>2</td>
         <td>周二</td>
         <td>11月4日</td>
+        <td>82,900</td>
+        <td>79,660</td>
+        <td class="fall">-3.70%</td>
         <td>83,140</td>
         <td>78,320</td>
         <td class="amplitude">4,820</td>
@@ -424,6 +521,9 @@
         <td>3</td>
         <td>周三</td>
         <td>11月5日</td>
+        <td>79,880</td>
+        <td>79,480</td>
+        <td class="fall">-0.20%</td>
         <td>80,600</td>
         <td>79,080</td>
         <td class="amplitude">1,520</td>
@@ -433,6 +533,9 @@
         <td>4</td>
         <td>周四</td>
         <td>11月6日</td>
+        <td>79,820</td>
+        <td>80,560</td>
+        <td class="rise">1.40%</td>
         <td>81,040</td>
         <td>79,260</td>
         <td class="amplitude">1,780</td>
@@ -442,6 +545,9 @@
         <td>5</td>
         <td>周五</td>
         <td>11月7日</td>
+        <td>81,580</td>
+        <td>82,840</td>
+        <td class="rise">2.80%</td>
         <td>82,980</td>
         <td>79,500</td>
         <td class="amplitude">3,480</td>
@@ -451,6 +557,9 @@
         <td>6</td>
         <td>周一</td>
         <td>11月10日</td>
+        <td>83,000</td>
+        <td>87,360</td>
+        <td class="rise">5.50%</td>
         <td>87,380</td>
         <td>83,000</td>
         <td class="amplitude">4,380</td>
@@ -460,6 +569,9 @@
         <td>7</td>
         <td>周二</td>
         <td>11月11日</td>
+        <td>87,480</td>
+        <td>86,920</td>
+        <td class="fall">-0.50%</td>
         <td>88,540</td>
         <td>85,840</td>
         <td class="amplitude">2,700</td>
@@ -469,6 +581,9 @@
         <td>8</td>
         <td>周三</td>
         <td>11月12日</td>
+        <td>87,180</td>
+        <td>87,180</td>
+        <td class="rise">0.30%</td>
         <td>88,400</td>
         <td>85,820</td>
         <td class="amplitude">2,580</td>
@@ -478,6 +593,9 @@
         <td>9</td>
         <td>周四</td>
         <td>11月13日</td>
+        <td>86,920</td>
+        <td>88,380</td>
+        <td class="rise">1.40%</td>
         <td>89,980</td>
         <td>86,920</td>
         <td class="amplitude">3,060</td>
@@ -487,6 +605,9 @@
         <td>10</td>
         <td>周五</td>
         <td>11月14日</td>
+        <td>88,200</td>
+        <td>88,180</td>
+        <td class="fall">-0.20%</td>
         <td>89,100</td>
         <td>87,140</td>
         <td class="amplitude">1,960</td>
@@ -496,6 +617,9 @@
         <td>11</td>
         <td>周一</td>
         <td>11月17日</td>
+        <td>88,500</td>
+        <td>95,980</td>
+        <td class="rise">8.80%</td>
         <td>95,980</td>
         <td>88,500</td>
         <td class="amplitude">7,480</td>
@@ -505,6 +629,9 @@
         <td>12</td>
         <td>周二</td>
         <td>11月18日</td>
+        <td>96,000</td>
+        <td>94,300</td>
+        <td class="fall">-1.80%</td>
         <td>97,440</td>
         <td>93,540</td>
         <td class="amplitude">3,900</td>
@@ -514,6 +641,9 @@
         <td>13</td>
         <td>周三</td>
         <td>11月19日</td>
+        <td>94,420</td>
+        <td>100,500</td>
+        <td class="rise">6.60%</td>
         <td>100,860</td>
         <td>94,280</td>
         <td class="amplitude">6,580</td>
@@ -523,6 +653,9 @@
         <td>14</td>
         <td>周四</td>
         <td>11月20日</td>
+        <td>100,500</td>
+        <td>99,980</td>
+        <td class="fall">-0.50%</td>
         <td>103,500</td>
         <td>98,960</td>
         <td class="amplitude">4,540</td>
@@ -534,6 +667,9 @@
         <td>11月21日</td>
         <td>99,280</td>
         <td>92,020</td>
+        <td class="fall">-8.00%</td>
+        <td>99,280</td>
+        <td>92,020</td>
         <td class="amplitude">7,260</td>
         <td>LC2609</td>
       </tr>
@@ -541,6 +677,9 @@
         <td>16</td>
         <td>周一</td>
         <td>11月24日</td>
+        <td>92,000</td>
+        <td>92,280</td>
+        <td class="rise">0.30%</td>
         <td>94,200</td>
         <td>91,440</td>
         <td class="amplitude">2,760</td>
@@ -550,6 +689,9 @@
         <td>17</td>
         <td>周二</td>
         <td>11月25日</td>
+        <td>92,380</td>
+        <td>97,780</td>
+        <td class="rise">6.00%</td>
         <td>97,820</td>
         <td>92,380</td>
         <td class="amplitude">5,440</td>
@@ -559,6 +701,9 @@
         <td>18</td>
         <td>周三</td>
         <td>11月26日</td>
+        <td>99,000</td>
+        <td>96,980</td>
+        <td class="fall">-0.80%</td>
         <td>100,500</td>
         <td>96,040</td>
         <td class="amplitude">4,460</td>
@@ -568,6 +713,9 @@
         <td>19</td>
         <td>周四</td>
         <td>11月27日</td>
+        <td>97,120</td>
+        <td>96,300</td>
+        <td class="fall">-0.70%</td>
         <td>98,960</td>
         <td>96,160</td>
         <td class="amplitude">2,800</td>
@@ -577,26 +725,32 @@
         <td>20</td>
         <td>周五</td>
         <td>11月28日</td>
+        <td>96,120</td>
+        <td>96,400</td>
+        <td class="rise">0.10%</td>
         <td>97,900</td>
         <td>94,860</td>
         <td class="amplitude">3,040</td>
         <td>LC2609</td>
       </tr></tbody>
           <tfoot>
-            <tr><td>合计</td><td>20</td><td></td><td></td><td></td><td>76,520</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">3,826</td><td></td></tr>
+            <tr><td>合计</td><td>20</td><td></td><td></td><td></td><td></td><td></td><td></td><td>76,520</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">3,826</td><td></td></tr>
           </tfoot>
         </table>
       </section>
       <section class="month-section">
         <h2>2025年12月</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>
       <tr>
         <td>1</td>
         <td>周一</td>
         <td>12月1日</td>
+        <td>96,560</td>
+        <td>97,060</td>
+        <td class="rise">0.70%</td>
         <td>98,400</td>
         <td>96,120</td>
         <td class="amplitude">2,280</td>
@@ -606,6 +760,9 @@
         <td>2</td>
         <td>周二</td>
         <td>12月2日</td>
+        <td>97,220</td>
+        <td>96,440</td>
+        <td class="fall">-0.60%</td>
         <td>97,420</td>
         <td>95,360</td>
         <td class="amplitude">2,060</td>
@@ -615,6 +772,9 @@
         <td>3</td>
         <td>周三</td>
         <td>12月3日</td>
+        <td>96,460</td>
+        <td>93,500</td>
+        <td class="fall">-3.00%</td>
         <td>97,300</td>
         <td>92,540</td>
         <td class="amplitude">4,760</td>
@@ -624,6 +784,9 @@
         <td>4</td>
         <td>周四</td>
         <td>12月4日</td>
+        <td>93,720</td>
+        <td>93,660</td>
+        <td class="rise">0.20%</td>
         <td>94,580</td>
         <td>91,660</td>
         <td class="amplitude">2,920</td>
@@ -633,6 +796,9 @@
         <td>5</td>
         <td>周五</td>
         <td>12月5日</td>
+        <td>93,540</td>
+        <td>92,240</td>
+        <td class="fall">-1.50%</td>
         <td>93,820</td>
         <td>92,120</td>
         <td class="amplitude">1,700</td>
@@ -642,6 +808,9 @@
         <td>6</td>
         <td>周一</td>
         <td>12月8日</td>
+        <td>92,100</td>
+        <td>94,960</td>
+        <td class="rise">2.90%</td>
         <td>95,520</td>
         <td>91,440</td>
         <td class="amplitude">4,080</td>
@@ -651,6 +820,9 @@
         <td>7</td>
         <td>周二</td>
         <td>12月9日</td>
+        <td>94,780</td>
+        <td>93,040</td>
+        <td class="fall">-2.00%</td>
         <td>94,900</td>
         <td>92,520</td>
         <td class="amplitude">2,380</td>
@@ -660,6 +832,9 @@
         <td>8</td>
         <td>周三</td>
         <td>12月10日</td>
+        <td>93,360</td>
+        <td>96,180</td>
+        <td class="rise">3.40%</td>
         <td>96,880</td>
         <td>93,240</td>
         <td class="amplitude">3,640</td>
@@ -669,6 +844,9 @@
         <td>9</td>
         <td>周四</td>
         <td>12月11日</td>
+        <td>96,260</td>
+        <td>99,160</td>
+        <td class="rise">3.10%</td>
         <td>99,600</td>
         <td>95,780</td>
         <td class="amplitude">3,820</td>
@@ -678,6 +856,9 @@
         <td>10</td>
         <td>周五</td>
         <td>12月12日</td>
+        <td>100,200</td>
+        <td>98,280</td>
+        <td class="fall">-0.90%</td>
         <td>101,900</td>
         <td>98,180</td>
         <td class="amplitude">3,720</td>
@@ -687,6 +868,9 @@
         <td>11</td>
         <td>周一</td>
         <td>12月15日</td>
+        <td>98,680</td>
+        <td>101,580</td>
+        <td class="rise">3.40%</td>
         <td>101,720</td>
         <td>98,000</td>
         <td class="amplitude">3,720</td>
@@ -696,6 +880,9 @@
         <td>12</td>
         <td>周二</td>
         <td>12月16日</td>
+        <td>101,600</td>
+        <td>101,240</td>
+        <td class="fall">-0.30%</td>
         <td>102,580</td>
         <td>100,500</td>
         <td class="amplitude">2,080</td>
@@ -705,6 +892,9 @@
         <td>13</td>
         <td>周三</td>
         <td>12月17日</td>
+        <td>101,540</td>
+        <td>109,480</td>
+        <td class="rise">8.10%</td>
         <td>110,360</td>
         <td>101,540</td>
         <td class="amplitude">8,820</td>
@@ -714,6 +904,9 @@
         <td>14</td>
         <td>周四</td>
         <td>12月18日</td>
+        <td>109,800</td>
+        <td>107,680</td>
+        <td class="fall">-1.60%</td>
         <td>111,140</td>
         <td>106,480</td>
         <td class="amplitude">4,660</td>
@@ -723,6 +916,9 @@
         <td>15</td>
         <td>周五</td>
         <td>12月19日</td>
+        <td>107,500</td>
+        <td>112,680</td>
+        <td class="rise">4.60%</td>
         <td>114,980</td>
         <td>107,500</td>
         <td class="amplitude">7,480</td>
@@ -732,6 +928,9 @@
         <td>16</td>
         <td>周一</td>
         <td>12月22日</td>
+        <td>112,000</td>
+        <td>116,080</td>
+        <td class="rise">3.00%</td>
         <td>118,120</td>
         <td>111,000</td>
         <td class="amplitude">7,120</td>
@@ -741,6 +940,9 @@
         <td>17</td>
         <td>周二</td>
         <td>12月23日</td>
+        <td>116,080</td>
+        <td>121,840</td>
+        <td class="rise">5.00%</td>
         <td>122,020</td>
         <td>115,780</td>
         <td class="amplitude">6,240</td>
@@ -750,6 +952,9 @@
         <td>18</td>
         <td>周三</td>
         <td>12月24日</td>
+        <td>123,480</td>
+        <td>126,520</td>
+        <td class="rise">3.80%</td>
         <td>129,660</td>
         <td>120,040</td>
         <td class="amplitude">9,620</td>
@@ -759,6 +964,9 @@
         <td>19</td>
         <td>周四</td>
         <td>12月25日</td>
+        <td>119,980</td>
+        <td>125,880</td>
+        <td class="fall">-0.50%</td>
         <td>126,900</td>
         <td>118,640</td>
         <td class="amplitude">8,260</td>
@@ -768,6 +976,9 @@
         <td>20</td>
         <td>周五</td>
         <td>12月26日</td>
+        <td>129,620</td>
+        <td>132,740</td>
+        <td class="rise">5.40%</td>
         <td>133,880</td>
         <td>127,000</td>
         <td class="amplitude">6,880</td>
@@ -777,6 +988,9 @@
         <td>21</td>
         <td>周一</td>
         <td>12月29日</td>
+        <td>130,000</td>
+        <td>121,500</td>
+        <td class="fall">-8.50%</td>
         <td>137,200</td>
         <td>119,880</td>
         <td class="amplitude">17,320</td>
@@ -786,6 +1000,9 @@
         <td>22</td>
         <td>周二</td>
         <td>12月30日</td>
+        <td>118,000</td>
+        <td>123,500</td>
+        <td class="rise">1.60%</td>
         <td>125,840</td>
         <td>118,000</td>
         <td class="amplitude">7,840</td>
@@ -795,26 +1012,32 @@
         <td>23</td>
         <td>周三</td>
         <td>12月31日</td>
+        <td>125,100</td>
+        <td>123,960</td>
+        <td class="rise">0.40%</td>
         <td>126,200</td>
         <td>119,600</td>
         <td class="amplitude">6,600</td>
         <td>LC2609</td>
       </tr></tbody>
           <tfoot>
-            <tr><td>合计</td><td>23</td><td></td><td></td><td></td><td>128,000</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">5,565.2</td><td></td></tr>
+            <tr><td>合计</td><td>23</td><td></td><td></td><td></td><td></td><td></td><td></td><td>128,000</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">5,565.2</td><td></td></tr>
           </tfoot>
         </table>
       </section>
       <section class="month-section">
         <h2>2026年1月</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>
       <tr>
         <td>1</td>
         <td>周一</td>
         <td>1月5日</td>
+        <td>126,360</td>
+        <td>131,940</td>
+        <td class="rise">6.40%</td>
         <td>132,400</td>
         <td>125,160</td>
         <td class="amplitude">7,240</td>
@@ -824,6 +1047,9 @@
         <td>2</td>
         <td>周二</td>
         <td>1月6日</td>
+        <td>133,860</td>
+        <td>140,020</td>
+        <td class="rise">6.10%</td>
         <td>140,020</td>
         <td>133,860</td>
         <td class="amplitude">6,160</td>
@@ -833,6 +1059,9 @@
         <td>3</td>
         <td>周三</td>
         <td>1月7日</td>
+        <td>144,180</td>
+        <td>144,380</td>
+        <td class="rise">3.10%</td>
         <td>149,000</td>
         <td>140,300</td>
         <td class="amplitude">8,700</td>
@@ -842,6 +1071,9 @@
         <td>4</td>
         <td>周四</td>
         <td>1月8日</td>
+        <td>143,900</td>
+        <td>146,940</td>
+        <td class="rise">1.80%</td>
         <td>150,760</td>
         <td>139,120</td>
         <td class="amplitude">11,640</td>
@@ -851,6 +1083,9 @@
         <td>5</td>
         <td>周五</td>
         <td>1月9日</td>
+        <td>147,000</td>
+        <td>145,380</td>
+        <td class="fall">-1.10%</td>
         <td>149,000</td>
         <td>141,500</td>
         <td class="amplitude">7,500</td>
@@ -860,6 +1095,9 @@
         <td>6</td>
         <td>周一</td>
         <td>1月12日</td>
+        <td>153,000</td>
+        <td>158,420</td>
+        <td class="rise">9.00%</td>
         <td>158,420</td>
         <td>153,000</td>
         <td class="amplitude">5,420</td>
@@ -869,6 +1107,9 @@
         <td>7</td>
         <td>周二</td>
         <td>1月13日</td>
+        <td>168,000</td>
+        <td>169,200</td>
+        <td class="rise">6.80%</td>
         <td>176,120</td>
         <td>163,720</td>
         <td class="amplitude">12,400</td>
@@ -878,6 +1119,9 @@
         <td>8</td>
         <td>周三</td>
         <td>1月14日</td>
+        <td>168,800</td>
+        <td>164,000</td>
+        <td class="fall">-3.10%</td>
         <td>175,220</td>
         <td>156,700</td>
         <td class="amplitude">18,520</td>
@@ -887,6 +1131,9 @@
         <td>9</td>
         <td>周四</td>
         <td>1月15日</td>
+        <td>166,500</td>
+        <td>164,880</td>
+        <td class="rise">0.50%</td>
         <td>166,900</td>
         <td>157,160</td>
         <td class="amplitude">9,740</td>
@@ -896,6 +1143,9 @@
         <td>10</td>
         <td>周五</td>
         <td>1月16日</td>
+        <td>165,000</td>
+        <td>147,740</td>
+        <td class="fall">-10.40%</td>
         <td>167,500</td>
         <td>147,740</td>
         <td class="amplitude">19,760</td>
@@ -905,6 +1155,9 @@
         <td>11</td>
         <td>周一</td>
         <td>1月19日</td>
+        <td>150,720</td>
+        <td>149,300</td>
+        <td class="rise">1.10%</td>
         <td>152,800</td>
         <td>143,820</td>
         <td class="amplitude">8,980</td>
@@ -914,6 +1167,9 @@
         <td>12</td>
         <td>周二</td>
         <td>1月20日</td>
+        <td>152,600</td>
+        <td>161,900</td>
+        <td class="rise">8.40%</td>
         <td>162,560</td>
         <td>151,140</td>
         <td class="amplitude">11,420</td>
@@ -923,6 +1179,9 @@
         <td>13</td>
         <td>周三</td>
         <td>1月21日</td>
+        <td>162,640</td>
+        <td>168,320</td>
+        <td class="rise">4.00%</td>
         <td>170,600</td>
         <td>160,000</td>
         <td class="amplitude">10,600</td>
@@ -932,6 +1191,9 @@
         <td>14</td>
         <td>周四</td>
         <td>1月22日</td>
+        <td>168,260</td>
+        <td>170,120</td>
+        <td class="rise">1.10%</td>
         <td>175,520</td>
         <td>165,660</td>
         <td class="amplitude">9,860</td>
@@ -941,6 +1203,9 @@
         <td>15</td>
         <td>周五</td>
         <td>1月23日</td>
+        <td>173,200</td>
+        <td>183,380</td>
+        <td class="rise">7.80%</td>
         <td>183,780</td>
         <td>173,200</td>
         <td class="amplitude">10,580</td>
@@ -950,6 +1215,9 @@
         <td>16</td>
         <td>周一</td>
         <td>1月26日</td>
+        <td>187,000</td>
+        <td>167,000</td>
+        <td class="fall">-8.90%</td>
         <td>190,600</td>
         <td>165,000</td>
         <td class="amplitude">25,600</td>
@@ -959,6 +1227,9 @@
         <td>17</td>
         <td>周二</td>
         <td>1月27日</td>
+        <td>168,000</td>
+        <td>180,080</td>
+        <td class="rise">7.80%</td>
         <td>180,800</td>
         <td>166,140</td>
         <td class="amplitude">14,660</td>
@@ -968,6 +1239,9 @@
         <td>18</td>
         <td>周三</td>
         <td>1月28日</td>
+        <td>182,000</td>
+        <td>166,800</td>
+        <td class="fall">-7.40%</td>
         <td>182,880</td>
         <td>165,020</td>
         <td class="amplitude">17,860</td>
@@ -977,6 +1251,9 @@
         <td>19</td>
         <td>周四</td>
         <td>1月29日</td>
+        <td>168,000</td>
+        <td>166,240</td>
+        <td class="fall">-0.30%</td>
         <td>174,200</td>
         <td>159,400</td>
         <td class="amplitude">14,800</td>
@@ -986,26 +1263,32 @@
         <td>20</td>
         <td>周五</td>
         <td>1月30日</td>
+        <td>164,400</td>
+        <td>148,560</td>
+        <td class="fall">-10.60%</td>
         <td>165,660</td>
         <td>148,560</td>
         <td class="amplitude">17,100</td>
         <td>LC2609</td>
       </tr></tbody>
           <tfoot>
-            <tr><td>合计</td><td>20</td><td></td><td></td><td></td><td>248,540</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">12,427</td><td></td></tr>
+            <tr><td>合计</td><td>20</td><td></td><td></td><td></td><td></td><td></td><td></td><td>248,540</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">12,427</td><td></td></tr>
           </tfoot>
         </table>
       </section>
       <section class="month-section">
         <h2>2026年2月</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>
       <tr>
         <td>1</td>
         <td>周一</td>
         <td>2月2日</td>
+        <td>148,040</td>
+        <td>132,500</td>
+        <td class="fall">-10.80%</td>
         <td>153,200</td>
         <td>132,500</td>
         <td class="amplitude">20,700</td>
@@ -1015,6 +1298,9 @@
         <td>2</td>
         <td>周二</td>
         <td>2月3日</td>
+        <td>140,000</td>
+        <td>147,500</td>
+        <td class="rise">11.30%</td>
         <td>152,000</td>
         <td>137,000</td>
         <td class="amplitude">15,000</td>
@@ -1024,6 +1310,9 @@
         <td>3</td>
         <td>周三</td>
         <td>2月4日</td>
+        <td>149,200</td>
+        <td>147,200</td>
+        <td class="fall">-0.20%</td>
         <td>152,600</td>
         <td>145,720</td>
         <td class="amplitude">6,880</td>
@@ -1033,6 +1322,9 @@
         <td>4</td>
         <td>周四</td>
         <td>2月5日</td>
+        <td>145,000</td>
+        <td>132,800</td>
+        <td class="fall">-9.80%</td>
         <td>147,000</td>
         <td>132,360</td>
         <td class="amplitude">14,640</td>
@@ -1042,6 +1334,9 @@
         <td>5</td>
         <td>周五</td>
         <td>2月6日</td>
+        <td>129,780</td>
+        <td>133,500</td>
+        <td class="rise">0.50%</td>
         <td>139,000</td>
         <td>124,480</td>
         <td class="amplitude">14,520</td>
@@ -1051,6 +1346,9 @@
         <td>6</td>
         <td>周一</td>
         <td>2月9日</td>
+        <td>135,500</td>
+        <td>137,400</td>
+        <td class="rise">2.90%</td>
         <td>139,900</td>
         <td>135,100</td>
         <td class="amplitude">4,800</td>
@@ -1060,6 +1358,9 @@
         <td>7</td>
         <td>周二</td>
         <td>2月10日</td>
+        <td>136,220</td>
+        <td>137,560</td>
+        <td class="rise">0.10%</td>
         <td>141,220</td>
         <td>133,500</td>
         <td class="amplitude">7,720</td>
@@ -1069,6 +1370,9 @@
         <td>8</td>
         <td>周三</td>
         <td>2月11日</td>
+        <td>137,880</td>
+        <td>150,600</td>
+        <td class="rise">9.50%</td>
         <td>150,720</td>
         <td>137,880</td>
         <td class="amplitude">12,840</td>
@@ -1078,6 +1382,9 @@
         <td>9</td>
         <td>周四</td>
         <td>2月12日</td>
+        <td>149,200</td>
+        <td>149,380</td>
+        <td class="fall">-0.80%</td>
         <td>152,720</td>
         <td>147,000</td>
         <td class="amplitude">5,720</td>
@@ -1087,6 +1394,9 @@
         <td>10</td>
         <td>周五</td>
         <td>2月13日</td>
+        <td>143,000</td>
+        <td>153,500</td>
+        <td class="rise">2.80%</td>
         <td>153,700</td>
         <td>142,560</td>
         <td class="amplitude">11,140</td>
@@ -1096,6 +1406,9 @@
         <td>11</td>
         <td>周二</td>
         <td>2月24日</td>
+        <td>158,340</td>
+        <td>165,920</td>
+        <td class="rise">8.10%</td>
         <td>166,800</td>
         <td>158,340</td>
         <td class="amplitude">8,460</td>
@@ -1105,6 +1418,9 @@
         <td>12</td>
         <td>周三</td>
         <td>2月25日</td>
+        <td>165,620</td>
+        <td>167,200</td>
+        <td class="rise">0.80%</td>
         <td>172,320</td>
         <td>165,040</td>
         <td class="amplitude">7,280</td>
@@ -1114,6 +1430,9 @@
         <td>13</td>
         <td>周四</td>
         <td>2月26日</td>
+        <td>186,000</td>
+        <td>175,080</td>
+        <td class="rise">4.70%</td>
         <td>186,900</td>
         <td>172,000</td>
         <td class="amplitude">14,900</td>
@@ -1123,26 +1442,32 @@
         <td>14</td>
         <td>周五</td>
         <td>2月27日</td>
+        <td>175,220</td>
+        <td>177,200</td>
+        <td class="rise">1.20%</td>
         <td>177,600</td>
         <td>169,160</td>
         <td class="amplitude">8,440</td>
         <td>LC2609</td>
       </tr></tbody>
           <tfoot>
-            <tr><td>合计</td><td>14</td><td></td><td></td><td></td><td>153,040</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">10,931.4</td><td></td></tr>
+            <tr><td>合计</td><td>14</td><td></td><td></td><td></td><td></td><td></td><td></td><td>153,040</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">10,931.4</td><td></td></tr>
           </tfoot>
         </table>
       </section>
       <section class="month-section">
         <h2>2026年3月</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>
       <tr>
         <td>1</td>
         <td>周一</td>
         <td>3月2日</td>
+        <td>180,000</td>
+        <td>172,780</td>
+        <td class="fall">-2.50%</td>
         <td>180,060</td>
         <td>170,620</td>
         <td class="amplitude">9,440</td>
@@ -1152,6 +1477,9 @@
         <td>2</td>
         <td>周二</td>
         <td>3月3日</td>
+        <td>170,800</td>
+        <td>151,780</td>
+        <td class="fall">-12.20%</td>
         <td>171,340</td>
         <td>151,780</td>
         <td class="amplitude">19,560</td>
@@ -1161,6 +1489,9 @@
         <td>3</td>
         <td>周三</td>
         <td>3月4日</td>
+        <td>151,000</td>
+        <td>153,740</td>
+        <td class="rise">1.30%</td>
         <td>156,000</td>
         <td>146,040</td>
         <td class="amplitude">9,960</td>
@@ -1170,6 +1501,9 @@
         <td>4</td>
         <td>周四</td>
         <td>3月5日</td>
+        <td>155,020</td>
+        <td>156,300</td>
+        <td class="rise">1.70%</td>
         <td>161,600</td>
         <td>149,660</td>
         <td class="amplitude">11,940</td>
@@ -1179,6 +1513,9 @@
         <td>5</td>
         <td>周五</td>
         <td>3月6日</td>
+        <td>155,520</td>
+        <td>156,700</td>
+        <td class="rise">0.30%</td>
         <td>160,820</td>
         <td>151,600</td>
         <td class="amplitude">9,220</td>
@@ -1188,6 +1525,9 @@
         <td>6</td>
         <td>周一</td>
         <td>3月9日</td>
+        <td>149,000</td>
+        <td>161,500</td>
+        <td class="rise">3.10%</td>
         <td>165,600</td>
         <td>142,600</td>
         <td class="amplitude">23,000</td>
@@ -1197,6 +1537,9 @@
         <td>7</td>
         <td>周二</td>
         <td>3月10日</td>
+        <td>162,000</td>
+        <td>163,000</td>
+        <td class="rise">0.90%</td>
         <td>166,980</td>
         <td>160,020</td>
         <td class="amplitude">6,960</td>
@@ -1206,6 +1549,9 @@
         <td>8</td>
         <td>周三</td>
         <td>3月11日</td>
+        <td>163,000</td>
+        <td>155,280</td>
+        <td class="fall">-4.70%</td>
         <td>167,400</td>
         <td>155,200</td>
         <td class="amplitude">12,200</td>
@@ -1215,6 +1561,9 @@
         <td>9</td>
         <td>周四</td>
         <td>3月12日</td>
+        <td>156,000</td>
+        <td>157,100</td>
+        <td class="rise">1.20%</td>
         <td>159,700</td>
         <td>153,100</td>
         <td class="amplitude">6,600</td>
@@ -1224,6 +1573,9 @@
         <td>10</td>
         <td>周五</td>
         <td>3月13日</td>
+        <td>155,000</td>
+        <td>152,100</td>
+        <td class="fall">-3.20%</td>
         <td>162,960</td>
         <td>150,000</td>
         <td class="amplitude">12,960</td>
@@ -1233,6 +1585,9 @@
         <td>11</td>
         <td>周一</td>
         <td>3月16日</td>
+        <td>150,880</td>
+        <td>159,560</td>
+        <td class="rise">4.90%</td>
         <td>160,000</td>
         <td>149,160</td>
         <td class="amplitude">10,840</td>
@@ -1242,6 +1597,9 @@
         <td>12</td>
         <td>周二</td>
         <td>3月17日</td>
+        <td>159,700</td>
+        <td>155,260</td>
+        <td class="fall">-2.70%</td>
         <td>160,800</td>
         <td>154,000</td>
         <td class="amplitude">6,800</td>
@@ -1251,6 +1609,9 @@
         <td>13</td>
         <td>周三</td>
         <td>3月18日</td>
+        <td>154,400</td>
+        <td>150,020</td>
+        <td class="fall">-3.40%</td>
         <td>156,600</td>
         <td>149,560</td>
         <td class="amplitude">7,040</td>
@@ -1260,6 +1621,9 @@
         <td>14</td>
         <td>周四</td>
         <td>3月19日</td>
+        <td>147,840</td>
+        <td>142,500</td>
+        <td class="fall">-5.00%</td>
         <td>150,000</td>
         <td>140,000</td>
         <td class="amplitude">10,000</td>
@@ -1269,6 +1633,9 @@
         <td>15</td>
         <td>周五</td>
         <td>3月20日</td>
+        <td>145,500</td>
+        <td>143,520</td>
+        <td class="rise">0.70%</td>
         <td>150,800</td>
         <td>143,300</td>
         <td class="amplitude">7,500</td>
@@ -1278,6 +1645,9 @@
         <td>16</td>
         <td>周一</td>
         <td>3月23日</td>
+        <td>141,220</td>
+        <td>149,040</td>
+        <td class="rise">3.80%</td>
         <td>149,300</td>
         <td>140,020</td>
         <td class="amplitude">9,280</td>
@@ -1287,6 +1657,9 @@
         <td>17</td>
         <td>周二</td>
         <td>3月24日</td>
+        <td>151,700</td>
+        <td>152,900</td>
+        <td class="rise">2.60%</td>
         <td>154,660</td>
         <td>150,220</td>
         <td class="amplitude">4,440</td>
@@ -1296,6 +1669,9 @@
         <td>18</td>
         <td>周三</td>
         <td>3月25日</td>
+        <td>156,000</td>
+        <td>158,960</td>
+        <td class="rise">4.00%</td>
         <td>161,500</td>
         <td>154,500</td>
         <td class="amplitude">7,000</td>
@@ -1305,6 +1681,9 @@
         <td>19</td>
         <td>周四</td>
         <td>3月26日</td>
+        <td>158,980</td>
+        <td>158,040</td>
+        <td class="fall">-0.60%</td>
         <td>162,860</td>
         <td>155,600</td>
         <td class="amplitude">7,260</td>
@@ -1314,6 +1693,9 @@
         <td>20</td>
         <td>周五</td>
         <td>3月27日</td>
+        <td>157,660</td>
+        <td>169,400</td>
+        <td class="rise">7.20%</td>
         <td>172,220</td>
         <td>157,000</td>
         <td class="amplitude">15,220</td>
@@ -1323,6 +1705,9 @@
         <td>21</td>
         <td>周一</td>
         <td>3月30日</td>
+        <td>170,000</td>
+        <td>172,860</td>
+        <td class="rise">2.00%</td>
         <td>175,000</td>
         <td>169,040</td>
         <td class="amplitude">5,960</td>
@@ -1332,26 +1717,32 @@
         <td>22</td>
         <td>周二</td>
         <td>3月31日</td>
+        <td>170,800</td>
+        <td>158,040</td>
+        <td class="fall">-8.60%</td>
         <td>173,380</td>
         <td>157,700</td>
         <td class="amplitude">15,680</td>
         <td>LC2609</td>
       </tr></tbody>
           <tfoot>
-            <tr><td>合计</td><td>22</td><td></td><td></td><td></td><td>228,860</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">10,402.7</td><td></td></tr>
+            <tr><td>合计</td><td>22</td><td></td><td></td><td></td><td></td><td></td><td></td><td>228,860</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">10,402.7</td><td></td></tr>
           </tfoot>
         </table>
       </section>
       <section class="month-section">
         <h2>2026年4月</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>
       <tr>
         <td>1</td>
         <td>周三</td>
         <td>4月1日</td>
+        <td>161,000</td>
+        <td>159,060</td>
+        <td class="rise">0.60%</td>
         <td>164,500</td>
         <td>154,560</td>
         <td class="amplitude">9,940</td>
@@ -1361,6 +1752,9 @@
         <td>2</td>
         <td>周四</td>
         <td>4月2日</td>
+        <td>159,800</td>
+        <td>160,180</td>
+        <td class="rise">0.70%</td>
         <td>163,800</td>
         <td>156,000</td>
         <td class="amplitude">7,800</td>
@@ -1370,6 +1764,9 @@
         <td>3</td>
         <td>周五</td>
         <td>4月3日</td>
+        <td>161,000</td>
+        <td>157,860</td>
+        <td class="fall">-1.40%</td>
         <td>163,120</td>
         <td>157,220</td>
         <td class="amplitude">5,900</td>
@@ -1379,6 +1776,9 @@
         <td>4</td>
         <td>周二</td>
         <td>4月7日</td>
+        <td>158,440</td>
+        <td>160,860</td>
+        <td class="rise">1.90%</td>
         <td>165,500</td>
         <td>156,500</td>
         <td class="amplitude">9,000</td>
@@ -1388,6 +1788,9 @@
         <td>5</td>
         <td>周三</td>
         <td>4月8日</td>
+        <td>160,000</td>
+        <td>159,620</td>
+        <td class="fall">-0.80%</td>
         <td>164,700</td>
         <td>157,000</td>
         <td class="amplitude">7,700</td>
@@ -1397,6 +1800,9 @@
         <td>6</td>
         <td>周四</td>
         <td>4月9日</td>
+        <td>159,000</td>
+        <td>153,560</td>
+        <td class="fall">-3.80%</td>
         <td>159,740</td>
         <td>152,500</td>
         <td class="amplitude">7,240</td>
@@ -1406,6 +1812,9 @@
         <td>7</td>
         <td>周五</td>
         <td>4月10日</td>
+        <td>156,300</td>
+        <td>157,600</td>
+        <td class="rise">2.60%</td>
         <td>158,900</td>
         <td>153,800</td>
         <td class="amplitude">5,100</td>
@@ -1415,6 +1824,9 @@
         <td>8</td>
         <td>周一</td>
         <td>4月13日</td>
+        <td>155,020</td>
+        <td>166,500</td>
+        <td class="rise">5.60%</td>
         <td>166,600</td>
         <td>154,780</td>
         <td class="amplitude">11,820</td>
@@ -1424,6 +1836,9 @@
         <td>9</td>
         <td>周二</td>
         <td>4月14日</td>
+        <td>167,000</td>
+        <td>166,840</td>
+        <td class="rise">0.20%</td>
         <td>168,400</td>
         <td>164,100</td>
         <td class="amplitude">4,300</td>
@@ -1433,6 +1848,9 @@
         <td>10</td>
         <td>周三</td>
         <td>4月15日</td>
+        <td>168,400</td>
+        <td>168,660</td>
+        <td class="rise">1.10%</td>
         <td>171,980</td>
         <td>165,020</td>
         <td class="amplitude">6,960</td>
@@ -1442,6 +1860,9 @@
         <td>11</td>
         <td>周四</td>
         <td>4月16日</td>
+        <td>170,500</td>
+        <td>176,000</td>
+        <td class="rise">4.40%</td>
         <td>176,200</td>
         <td>169,200</td>
         <td class="amplitude">7,000</td>
@@ -1451,6 +1872,9 @@
         <td>12</td>
         <td>周五</td>
         <td>4月17日</td>
+        <td>177,460</td>
+        <td>177,560</td>
+        <td class="rise">0.90%</td>
         <td>178,000</td>
         <td>173,680</td>
         <td class="amplitude">4,320</td>
@@ -1460,6 +1884,9 @@
         <td>13</td>
         <td>周一</td>
         <td>4月20日</td>
+        <td>177,000</td>
+        <td>180,200</td>
+        <td class="rise">1.50%</td>
         <td>181,440</td>
         <td>174,800</td>
         <td class="amplitude">6,640</td>
@@ -1470,6 +1897,9 @@
         <td>周二</td>
         <td>4月21日</td>
         <td>180,900</td>
+        <td>174,260</td>
+        <td class="fall">-3.30%</td>
+        <td>180,900</td>
         <td>169,500</td>
         <td class="amplitude">11,400</td>
         <td>LC2609</td>
@@ -1478,6 +1908,9 @@
         <td>15</td>
         <td>周三</td>
         <td>4月22日</td>
+        <td>173,660</td>
+        <td>175,240</td>
+        <td class="rise">0.60%</td>
         <td>176,500</td>
         <td>172,020</td>
         <td class="amplitude">4,480</td>
@@ -1487,6 +1920,9 @@
         <td>16</td>
         <td>周四</td>
         <td>4月23日</td>
+        <td>175,740</td>
+        <td>177,960</td>
+        <td class="rise">1.60%</td>
         <td>178,900</td>
         <td>172,140</td>
         <td class="amplitude">6,760</td>
@@ -1496,6 +1932,9 @@
         <td>17</td>
         <td>周五</td>
         <td>4月24日</td>
+        <td>178,000</td>
+        <td>177,900</td>
+        <td class="rise">0.00%</td>
         <td>179,980</td>
         <td>174,500</td>
         <td class="amplitude">5,480</td>
@@ -1505,6 +1944,9 @@
         <td>18</td>
         <td>周一</td>
         <td>4月27日</td>
+        <td>182,000</td>
+        <td>180,560</td>
+        <td class="rise">1.50%</td>
         <td>184,800</td>
         <td>178,500</td>
         <td class="amplitude">6,300</td>
@@ -1514,6 +1956,9 @@
         <td>19</td>
         <td>周二</td>
         <td>4月28日</td>
+        <td>179,000</td>
+        <td>178,620</td>
+        <td class="fall">-1.10%</td>
         <td>180,500</td>
         <td>173,400</td>
         <td class="amplitude">7,100</td>
@@ -1523,6 +1968,9 @@
         <td>20</td>
         <td>周三</td>
         <td>4月29日</td>
+        <td>178,700</td>
+        <td>183,880</td>
+        <td class="rise">2.90%</td>
         <td>184,440</td>
         <td>175,260</td>
         <td class="amplitude">9,180</td>
@@ -1532,26 +1980,32 @@
         <td>21</td>
         <td>周四</td>
         <td>4月30日</td>
+        <td>184,000</td>
+        <td>189,080</td>
+        <td class="rise">2.80%</td>
         <td>189,500</td>
         <td>182,460</td>
         <td class="amplitude">7,040</td>
         <td>LC2609</td>
       </tr></tbody>
           <tfoot>
-            <tr><td>合计</td><td>21</td><td></td><td></td><td></td><td>151,460</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">7,212.4</td><td></td></tr>
+            <tr><td>合计</td><td>21</td><td></td><td></td><td></td><td></td><td></td><td></td><td>151,460</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">7,212.4</td><td></td></tr>
           </tfoot>
         </table>
       </section>
       <section class="month-section">
         <h2>2026年5月</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>
       <tr>
         <td>1</td>
         <td>周三</td>
         <td>5月6日</td>
+        <td>191,500</td>
+        <td>199,400</td>
+        <td class="rise">5.50%</td>
         <td>199,560</td>
         <td>191,040</td>
         <td class="amplitude">8,520</td>
@@ -1561,6 +2015,9 @@
         <td>2</td>
         <td>周四</td>
         <td>5月7日</td>
+        <td>199,000</td>
+        <td>199,060</td>
+        <td class="fall">-0.20%</td>
         <td>200,440</td>
         <td>193,400</td>
         <td class="amplitude">7,040</td>
@@ -1570,6 +2027,9 @@
         <td>3</td>
         <td>周五</td>
         <td>5月8日</td>
+        <td>197,120</td>
+        <td>196,560</td>
+        <td class="fall">-1.30%</td>
         <td>201,480</td>
         <td>195,100</td>
         <td class="amplitude">6,380</td>
@@ -1579,6 +2039,9 @@
         <td>4</td>
         <td>周一</td>
         <td>5月11日</td>
+        <td>196,560</td>
+        <td>205,020</td>
+        <td class="rise">4.30%</td>
         <td>205,600</td>
         <td>195,200</td>
         <td class="amplitude">10,400</td>
@@ -1588,6 +2051,9 @@
         <td>5</td>
         <td>周二</td>
         <td>5月12日</td>
+        <td>208,000</td>
+        <td>205,260</td>
+        <td class="rise">0.10%</td>
         <td>208,800</td>
         <td>203,300</td>
         <td class="amplitude">5,500</td>
@@ -1597,6 +2063,9 @@
         <td>6</td>
         <td>周三</td>
         <td>5月13日</td>
+        <td>206,520</td>
+        <td>201,960</td>
+        <td class="fall">-1.60%</td>
         <td>209,880</td>
         <td>195,000</td>
         <td class="amplitude">14,880</td>
@@ -1606,6 +2075,9 @@
         <td>7</td>
         <td>周四</td>
         <td>5月14日</td>
+        <td>203,000</td>
+        <td>191,760</td>
+        <td class="fall">-5.10%</td>
         <td>204,400</td>
         <td>190,080</td>
         <td class="amplitude">14,320</td>
@@ -1615,6 +2087,9 @@
         <td>8</td>
         <td>周五</td>
         <td>5月15日</td>
+        <td>190,000</td>
+        <td>188,800</td>
+        <td class="fall">-1.50%</td>
         <td>194,900</td>
         <td>186,800</td>
         <td class="amplitude">8,100</td>
@@ -1624,6 +2099,9 @@
         <td>9</td>
         <td>周一</td>
         <td>5月18日</td>
+        <td>189,000</td>
+        <td>192,180</td>
+        <td class="rise">1.80%</td>
         <td>193,900</td>
         <td>187,600</td>
         <td class="amplitude">6,300</td>
@@ -1633,6 +2111,9 @@
         <td>10</td>
         <td>周二</td>
         <td>5月19日</td>
+        <td>190,980</td>
+        <td>184,400</td>
+        <td class="fall">-4.00%</td>
         <td>192,120</td>
         <td>182,060</td>
         <td class="amplitude">10,060</td>
@@ -1642,6 +2123,9 @@
         <td>11</td>
         <td>周三</td>
         <td>5月20日</td>
+        <td>182,120</td>
+        <td>183,100</td>
+        <td class="fall">-0.70%</td>
         <td>184,800</td>
         <td>175,200</td>
         <td class="amplitude">9,600</td>
@@ -1651,6 +2135,9 @@
         <td>12</td>
         <td>周四</td>
         <td>5月21日</td>
+        <td>184,100</td>
+        <td>177,600</td>
+        <td class="fall">-3.00%</td>
         <td>186,200</td>
         <td>177,160</td>
         <td class="amplitude">9,040</td>
@@ -1660,6 +2147,9 @@
         <td>13</td>
         <td>周五</td>
         <td>5月22日</td>
+        <td>178,720</td>
+        <td>184,460</td>
+        <td class="rise">3.90%</td>
         <td>185,300</td>
         <td>176,500</td>
         <td class="amplitude">8,800</td>
@@ -1669,6 +2159,9 @@
         <td>14</td>
         <td>周一</td>
         <td>5月25日</td>
+        <td>185,500</td>
+        <td>181,200</td>
+        <td class="fall">-1.80%</td>
         <td>187,900</td>
         <td>179,300</td>
         <td class="amplitude">8,600</td>
@@ -1678,6 +2171,9 @@
         <td>15</td>
         <td>周二</td>
         <td>5月26日</td>
+        <td>182,000</td>
+        <td>175,960</td>
+        <td class="fall">-2.90%</td>
         <td>182,720</td>
         <td>175,260</td>
         <td class="amplitude">7,460</td>
@@ -1687,6 +2183,9 @@
         <td>16</td>
         <td>周三</td>
         <td>5月27日</td>
+        <td>175,000</td>
+        <td>173,000</td>
+        <td class="fall">-1.70%</td>
         <td>178,920</td>
         <td>172,080</td>
         <td class="amplitude">6,840</td>
@@ -1696,6 +2195,9 @@
         <td>17</td>
         <td>周四</td>
         <td>5月28日</td>
+        <td>175,000</td>
+        <td>178,860</td>
+        <td class="rise">3.40%</td>
         <td>180,880</td>
         <td>174,000</td>
         <td class="amplitude">6,880</td>
@@ -1705,26 +2207,32 @@
         <td>18</td>
         <td>周五</td>
         <td>5月29日</td>
+        <td>180,000</td>
+        <td>179,740</td>
+        <td class="rise">0.50%</td>
         <td>182,500</td>
         <td>177,760</td>
         <td class="amplitude">4,740</td>
         <td>LC2609</td>
       </tr></tbody>
           <tfoot>
-            <tr><td>合计</td><td>18</td><td></td><td></td><td></td><td>153,460</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">8,525.6</td><td></td></tr>
+            <tr><td>合计</td><td>18</td><td></td><td></td><td></td><td></td><td></td><td></td><td>153,460</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">8,525.6</td><td></td></tr>
           </tfoot>
         </table>
       </section>
       <section class="month-section">
         <h2>2026年6月</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>
       <tr>
         <td>1</td>
         <td>周一</td>
         <td>6月1日</td>
+        <td>181,000</td>
+        <td>178,900</td>
+        <td class="fall">-0.50%</td>
         <td>182,100</td>
         <td>178,000</td>
         <td class="amplitude">4,100</td>
@@ -1734,6 +2242,9 @@
         <td>2</td>
         <td>周二</td>
         <td>6月2日</td>
+        <td>179,000</td>
+        <td>172,980</td>
+        <td class="fall">-3.30%</td>
         <td>179,220</td>
         <td>171,100</td>
         <td class="amplitude">8,120</td>
@@ -1744,6 +2255,9 @@
         <td>周三</td>
         <td>6月3日</td>
         <td>173,100</td>
+        <td>166,760</td>
+        <td class="fall">-3.60%</td>
+        <td>173,100</td>
         <td>166,100</td>
         <td class="amplitude">7,000</td>
         <td>LC2609</td>
@@ -1752,6 +2266,9 @@
         <td>4</td>
         <td>周四</td>
         <td>6月4日</td>
+        <td>165,660</td>
+        <td>160,740</td>
+        <td class="fall">-3.60%</td>
         <td>167,580</td>
         <td>157,560</td>
         <td class="amplitude">10,020</td>
@@ -1761,6 +2278,9 @@
         <td>5</td>
         <td>周五</td>
         <td>6月5日</td>
+        <td>160,040</td>
+        <td>164,360</td>
+        <td class="rise">2.30%</td>
         <td>165,580</td>
         <td>157,180</td>
         <td class="amplitude">8,400</td>
@@ -1770,6 +2290,9 @@
         <td>6</td>
         <td>周一</td>
         <td>6月8日</td>
+        <td>161,500</td>
+        <td>163,340</td>
+        <td class="fall">-0.60%</td>
         <td>165,800</td>
         <td>160,260</td>
         <td class="amplitude">5,540</td>
@@ -1779,6 +2302,9 @@
         <td>7</td>
         <td>周二</td>
         <td>6月9日</td>
+        <td>163,600</td>
+        <td>168,460</td>
+        <td class="rise">3.10%</td>
         <td>169,000</td>
         <td>161,600</td>
         <td class="amplitude">7,400</td>
@@ -1788,6 +2314,9 @@
         <td>8</td>
         <td>周三</td>
         <td>6月10日</td>
+        <td>167,980</td>
+        <td>167,400</td>
+        <td class="fall">-0.60%</td>
         <td>169,300</td>
         <td>164,800</td>
         <td class="amplitude">4,500</td>
@@ -1797,6 +2326,9 @@
         <td>9</td>
         <td>周四</td>
         <td>6月11日</td>
+        <td>166,780</td>
+        <td>174,600</td>
+        <td class="rise">4.30%</td>
         <td>174,960</td>
         <td>166,500</td>
         <td class="amplitude">8,460</td>
@@ -1806,6 +2338,9 @@
         <td>10</td>
         <td>周五</td>
         <td>6月12日</td>
+        <td>176,000</td>
+        <td>175,300</td>
+        <td class="rise">0.40%</td>
         <td>178,740</td>
         <td>174,600</td>
         <td class="amplitude">4,140</td>
@@ -1815,6 +2350,9 @@
         <td>11</td>
         <td>周一</td>
         <td>6月15日</td>
+        <td>177,600</td>
+        <td>174,440</td>
+        <td class="fall">-0.50%</td>
         <td>177,920</td>
         <td>172,320</td>
         <td class="amplitude">5,600</td>
@@ -1824,6 +2362,9 @@
         <td>12</td>
         <td>周二</td>
         <td>6月16日</td>
+        <td>173,800</td>
+        <td>169,980</td>
+        <td class="fall">-2.60%</td>
         <td>174,200</td>
         <td>168,420</td>
         <td class="amplitude">5,780</td>
@@ -1833,6 +2374,9 @@
         <td>13</td>
         <td>周三</td>
         <td>6月17日</td>
+        <td>170,100</td>
+        <td>171,300</td>
+        <td class="rise">0.80%</td>
         <td>173,600</td>
         <td>169,000</td>
         <td class="amplitude">4,600</td>
@@ -1842,6 +2386,9 @@
         <td>14</td>
         <td>周四</td>
         <td>6月18日</td>
+        <td>172,020</td>
+        <td>160,500</td>
+        <td class="fall">-6.30%</td>
         <td>172,500</td>
         <td>160,100</td>
         <td class="amplitude">12,400</td>
@@ -1851,6 +2398,9 @@
         <td>15</td>
         <td>周一</td>
         <td>6月22日</td>
+        <td>157,220</td>
+        <td>161,740</td>
+        <td class="rise">0.80%</td>
         <td>161,800</td>
         <td>150,860</td>
         <td class="amplitude">10,940</td>
@@ -1860,6 +2410,9 @@
         <td>16</td>
         <td>周二</td>
         <td>6月23日</td>
+        <td>158,000</td>
+        <td>157,220</td>
+        <td class="fall">-2.80%</td>
         <td>159,460</td>
         <td>153,700</td>
         <td class="amplitude">5,760</td>
@@ -1869,6 +2422,9 @@
         <td>17</td>
         <td>周三</td>
         <td>6月24日</td>
+        <td>156,000</td>
+        <td>162,740</td>
+        <td class="rise">3.50%</td>
         <td>163,940</td>
         <td>154,600</td>
         <td class="amplitude">9,340</td>
@@ -1878,6 +2434,9 @@
         <td>18</td>
         <td>周四</td>
         <td>6月25日</td>
+        <td>160,000</td>
+        <td>150,840</td>
+        <td class="fall">-7.30%</td>
         <td>161,200</td>
         <td>150,320</td>
         <td class="amplitude">10,880</td>
@@ -1887,6 +2446,9 @@
         <td>19</td>
         <td>周五</td>
         <td>6月26日</td>
+        <td>149,000</td>
+        <td>150,220</td>
+        <td class="fall">-0.40%</td>
         <td>152,880</td>
         <td>145,000</td>
         <td class="amplitude">7,880</td>
@@ -1896,6 +2458,9 @@
         <td>20</td>
         <td>周一</td>
         <td>6月29日</td>
+        <td>148,000</td>
+        <td>153,920</td>
+        <td class="rise">2.50%</td>
         <td>154,700</td>
         <td>145,300</td>
         <td class="amplitude">9,400</td>
@@ -1905,26 +2470,32 @@
         <td>21</td>
         <td>周二</td>
         <td>6月30日</td>
+        <td>148,020</td>
+        <td>163,360</td>
+        <td class="rise">6.10%</td>
         <td>163,900</td>
         <td>148,020</td>
         <td class="amplitude">15,880</td>
         <td>LC2609</td>
       </tr></tbody>
           <tfoot>
-            <tr><td>合计</td><td>21</td><td></td><td></td><td></td><td>166,140</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">7,911.4</td><td></td></tr>
+            <tr><td>合计</td><td>21</td><td></td><td></td><td></td><td></td><td></td><td></td><td>166,140</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">7,911.4</td><td></td></tr>
           </tfoot>
         </table>
       </section>
       <section class="month-section">
         <h2>2026年7月</h2>
         <table>
-          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
+          <thead><tr><th>序号</th><th>星期</th><th>日期</th><th>开盘价</th><th>收盘价</th><th>涨跌幅</th><th>高点</th><th>低点</th><th>振幅</th><th>标的</th></tr></thead>
           <tbody>
       <tr>
         <td>1</td>
         <td>周三</td>
         <td>7月1日</td>
+        <td>164,000</td>
+        <td>164,560</td>
+        <td class="rise">0.70%</td>
         <td>166,500</td>
         <td>161,500</td>
         <td class="amplitude">5,000</td>
@@ -1934,6 +2505,9 @@
         <td>2</td>
         <td>周四</td>
         <td>7月2日</td>
+        <td>163,500</td>
+        <td>164,040</td>
+        <td class="fall">-0.30%</td>
         <td>167,800</td>
         <td>162,220</td>
         <td class="amplitude">5,580</td>
@@ -1943,14 +2517,53 @@
         <td>3</td>
         <td>周五</td>
         <td>7月3日</td>
+        <td>170,600</td>
+        <td>168,780</td>
+        <td class="rise">2.90%</td>
         <td>172,000</td>
         <td>166,300</td>
         <td class="amplitude">5,700</td>
         <td>LC2609</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>周一</td>
+        <td>7月6日</td>
+        <td>166,980</td>
+        <td>164,560</td>
+        <td class="fall">-2.50%</td>
+        <td>168,720</td>
+        <td>163,280</td>
+        <td class="amplitude">5,440</td>
+        <td>LC2609</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>周二</td>
+        <td>7月7日</td>
+        <td>165,000</td>
+        <td>163,360</td>
+        <td class="fall">-0.70%</td>
+        <td>166,380</td>
+        <td>160,660</td>
+        <td class="amplitude">5,720</td>
+        <td>LC2609</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>周三</td>
+        <td>7月8日</td>
+        <td>164,220</td>
+        <td>158,440</td>
+        <td class="fall">-3.00%</td>
+        <td>165,200</td>
+        <td>158,400</td>
+        <td class="amplitude">6,800</td>
+        <td>LC2609</td>
       </tr></tbody>
           <tfoot>
-            <tr><td>合计</td><td>3</td><td></td><td></td><td></td><td>16,280</td><td></td></tr>
-            <tr><td>均值</td><td></td><td></td><td></td><td></td><td class="average">5,426.7</td><td></td></tr>
+            <tr><td>合计</td><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td>34,240</td><td></td></tr>
+            <tr><td>均值</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="average">5,706.7</td><td></td></tr>
           </tfoot>
         </table>
       </section></div>
@@ -2450,6 +3063,18 @@
       <td class="amplitude">26,700</td>
       <td>41,560</td>
       <td>8,312</td>
+    </tr>
+    <tr>
+      <td>42</td>
+      <td>2026-07-06~2026-07-12</td>
+      <td>2026-07-06</td>
+      <td>2026-07-08</td>
+      <td>3</td>
+      <td>168,720</td>
+      <td>158,400</td>
+      <td class="amplitude">10,320</td>
+      <td>17,960</td>
+      <td>5,986.7</td>
     </tr></tbody>
       </table>
     </section>
@@ -2582,13 +3207,13 @@
       <td>11</td>
       <td>2026-07</td>
       <td>2026-07-01</td>
-      <td>2026-07-03</td>
-      <td>3</td>
+      <td>2026-07-08</td>
+      <td>6</td>
       <td>172,000</td>
-      <td>161,500</td>
-      <td class="amplitude">10,500</td>
-      <td>16,280</td>
-      <td>5,426.7</td>
+      <td>158,400</td>
+      <td class="amplitude">13,600</td>
+      <td>34,240</td>
+      <td>5,706.7</td>
     </tr></tbody>
       </table>
     </section>
